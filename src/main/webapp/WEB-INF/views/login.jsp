@@ -11,12 +11,31 @@
     <title>CyberPro - Login</title>
 
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --error: #dc2626;
+            --error-bg: #fef2f2;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+        }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
         body {
@@ -24,91 +43,114 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #f4f6fb;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem;
         }
 
         .login-container {
-            width: 400px;
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .logo {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 2rem;
         }
 
         .logo h1 {
-            color: #2e3aa1;
-            font-size: 30px;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
         }
 
         .logo p {
-            color: #777;
-            margin-top: 8px;
-            font-size: 14px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
         }
 
         .message {
-            margin-bottom: 20px;
-            padding: 12px;
-            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-md);
             text-align: center;
-            font-size: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
         .error {
-            background: #ffe5e5;
-            color: #c62828;
+            background: var(--error-bg);
+            color: var(--error);
+            border: 1px solid #fecaca;
         }
 
         .logout {
-            background: #e7f5e9;
-            color: #287d35;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #bbf7d0;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 1.25rem;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
-            color: #333;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
             font-weight: 600;
+            font-size: 0.9rem;
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #d5d8e2;
-            border-radius: 6px;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
             outline: none;
-            font-size: 15px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: white;
         }
 
         .form-group input:focus {
-            border-color: #2e3aa1;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
         }
 
         .login-btn {
             width: 100%;
-            padding: 13px;
+            padding: 0.875rem;
             border: none;
-            border-radius: 6px;
-            background: #2e3aa1;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            margin-top: 0.5rem;
         }
 
         .login-btn:hover {
-            background: #1d2b8a;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
         }
 
+        .login-btn:active {
+            transform: translateY(0);
+        }
     </style>
 
 </head>

@@ -10,105 +10,161 @@
     <title>CyberPro - Dashboard</title>
 
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+        }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
         body {
-            background: #f4f6fb;
-            color: #333;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
         }
 
         .navbar {
-            height: 65px;
-            background: #2e3aa1;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px;
+            padding: 0 2rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .navbar h1 {
-            font-size: 23px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
         }
 
         .logout-btn {
             background: white;
-            color: #2e3aa1;
+            color: var(--primary);
             text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 6px;
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-md);
             font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            border: none;
+            cursor: pointer;
         }
 
         .logout-btn:hover {
-            background: #e9ebff;
+            background: #f1f5f9;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
         }
 
         .container {
-            padding: 35px;
+            padding: 2.5rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
         }
 
         .welcome {
-            margin-bottom: 30px;
+            margin-bottom: 2.5rem;
         }
 
         .welcome h2 {
-            font-size: 28px;
-            color: #222;
+            font-size: 2.25rem;
+            color: var(--text-primary);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
         }
 
         .welcome p {
-            color: #777;
-            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 1.125rem;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
         }
 
         .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
         }
 
         .card h3 {
-            color: #2e3aa1;
-            margin-bottom: 10px;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
         }
 
         .card p {
-            color: #777;
-            line-height: 1.5;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex-grow: 1;
         }
 
         .card a {
-            display: inline-block;
-            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 1.5rem;
             text-decoration: none;
-            color: #2e3aa1;
+            color: var(--primary);
             font-weight: 600;
+            transition: all 0.2s ease;
+            gap: 0.25rem;
         }
 
-        @media (max-width: 800px) {
+        .card a:hover {
+            color: var(--primary-dark);
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .welcome h2 {
+                font-size: 1.875rem;
+            }
             .cards {
                 grid-template-columns: 1fr;
             }
-
-            .container {
-                padding: 20px;
-            }
         }
-
     </style>
 
 </head>

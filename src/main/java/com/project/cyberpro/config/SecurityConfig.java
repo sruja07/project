@@ -42,9 +42,9 @@ public class SecurityConfig {
                 .hasRole("ADMIN")
 
                 // Normal user only
+             // Normal user area (admins may open it too)
                 .requestMatchers("/user/**")
-                .hasRole("USER")
-
+                .hasAnyRole("USER", "ADMIN")
                 // Dashboard
                 .requestMatchers("/dashboard")
                 .authenticated()
@@ -67,6 +67,7 @@ public class SecurityConfig {
                 .logoutSuccessUrl("/login?logout=true")
                 .permitAll()
             )
+            .exceptionHandling(ex -> ex.accessDeniedPage("/access-denied"))
 
             .userDetailsService(userDetailsService);
 
