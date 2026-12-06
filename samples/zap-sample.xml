@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<OWASPZAPReport programName="ZAP" version="2.15.0" generated="Fri, 6 Dec 2026 10:00:00">
+  <site name="http://intranet.example.org" host="intranet.example.org" port="80" ssl="false">
+    <alerts>
+      <alertitem>
+        <pluginid>10202</pluginid>
+        <alert>Absence of Anti-CSRF Tokens</alert>
+        <riskcode>2</riskcode>
+        <confidence>1</confidence>
+        <desc>&lt;p&gt;No Anti-CSRF tokens were found in a HTML submission form.&lt;/p&gt;</desc>
+        <instances>
+          <instance><uri>http://intranet.example.org/profile/update</uri><method>POST</method><param></param><attack></attack><evidence>&lt;form action="/profile/update" method="post"&gt;</evidence></instance>
+        </instances>
+        <count>1</count>
+        <solution>&lt;p&gt;Use a vetted library or framework that does not allow this weakness to occur.&lt;/p&gt;</solution>
+        <reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/352.html&lt;/p&gt;</reference>
+        <cweid>352</cweid>
+        <wascid>9</wascid>
+      </alertitem>
+    </alerts>
+  </site>
+</OWASPZAPReport>

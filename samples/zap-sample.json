@@ -1,0 +1,62 @@
+{
+  "@programName": "ZAP",
+  "@version": "2.15.0",
+  "@generated": "Fri, 6 Dec 2026 10:00:00",
+  "site": [
+    {
+      "@name": "https://shop.example.com",
+      "@host": "shop.example.com",
+      "@port": "443",
+      "@ssl": "true",
+      "alerts": [
+        {
+          "pluginid": "40012",
+          "alert": "Cross Site Scripting (Reflected)",
+          "name": "Cross Site Scripting (Reflected)",
+          "riskcode": "3",
+          "confidence": "2",
+          "riskdesc": "High (Medium)",
+          "desc": "<p>Cross-site Scripting (XSS) is an attack technique that involves echoing attacker-supplied code into a user's browser instance.</p>",
+          "instances": [
+            {"uri": "https://shop.example.com/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E", "method": "GET", "param": "q", "attack": "<script>alert(1)</script>", "evidence": "<script>alert(1)</script>"},
+            {"uri": "https://shop.example.com/product?id=1", "method": "GET", "param": "ref", "attack": "\"><svg onload=alert(1)>", "evidence": ""}
+          ],
+          "count": "2",
+          "solution": "<p>Encode all user input before writing it into the page and apply a Content-Security-Policy.</p>",
+          "otherinfo": "",
+          "reference": "<p>https://owasp.org/www-community/attacks/xss/</p><p>https://cwe.mitre.org/data/definitions/79.html</p>",
+          "cweid": "79",
+          "wascid": "8"
+        },
+        {
+          "pluginid": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "riskcode": "2",
+          "confidence": "3",
+          "desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks.</p>",
+          "instances": [
+            {"uri": "https://shop.example.com/", "method": "GET", "param": "", "attack": "", "evidence": ""}
+          ],
+          "solution": "<p>Ensure that your web server is configured to set the Content-Security-Policy header.</p>",
+          "reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP</p>",
+          "cweid": "693",
+          "wascid": "15"
+        },
+        {
+          "pluginid": "10021",
+          "alert": "X-Content-Type-Options Header Missing",
+          "riskcode": "1",
+          "confidence": "2",
+          "desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'.</p>",
+          "instances": [
+            {"uri": "https://shop.example.com/static/app.js", "method": "GET", "param": "x-content-type-options", "attack": "", "evidence": ""}
+          ],
+          "solution": "<p>Set the X-Content-Type-Options header to 'nosniff' for all web pages.</p>",
+          "reference": "<p>https://owasp.org/www-project-secure-headers/</p>",
+          "cweid": "693",
+          "wascid": "15"
+        }
+      ]
+    }
+  ]
+}

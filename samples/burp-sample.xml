@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!DOCTYPE issues [
+<!ELEMENT issues (issue*)>
+<!ATTLIST issues burpVersion CDATA "">
+<!ATTLIST issues exportTime CDATA "">
+]>
+<issues burpVersion="2024.10" exportTime="Fri Dec 06 10:00:00 UTC 2026">
+  <issue>
+    <serialNumber>1001</serialNumber>
+    <type>1049088</type>
+    <name>SQL injection</name>
+    <host ip="203.0.113.50">https://portal.example.net</host>
+    <path><![CDATA[/login]]></path>
+    <location><![CDATA[/login [user URL parameter]]]></location>
+    <severity>High</severity>
+    <confidence>Firm</confidence>
+    <issueBackground><![CDATA[<p>SQL injection vulnerabilities arise when user-controllable data is incorporated into database SQL queries in an unsafe manner.</p>]]></issueBackground>
+    <remediationBackground><![CDATA[<p>The most effective way to prevent SQL injection attacks is to use parameterized queries for all database access.</p>]]></remediationBackground>
+    <issueDetail><![CDATA[The <b>user</b> parameter appears to be vulnerable to SQL injection attacks. A single quote was submitted and a database error message was returned.]]></issueDetail>
+    <references><![CDATA[<ul><li><a href="https://portswigger.net/web-security/sql-injection">SQL injection</a></li></ul>]]></references>
+    <vulnerabilityClassifications><![CDATA[<ul><li><a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89: SQL Injection</a></li></ul>]]></vulnerabilityClassifications>
+    <requestresponse>
+      <request method="GET" base64="true"><![CDATA[R0VUIC9sb2dpbj91c2VyPWFkbWluJTI3LS0gSFRUUC8xLjENCkhvc3Q6IHBvcnRhbC5leGFtcGxlLm5ldA0KDQo=]]></request>
+      <response base64="true"><![CDATA[SFRUUC8xLjEgNTAwIEludGVybmFsIFNlcnZlciBFcnJvcg0KQ29udGVudC1UeXBlOiB0ZXh0L2h0bWwNCg0KWW91IGhhdmUgYW4gZXJyb3IgaW4geW91ciBTUUwgc3ludGF4]]></response>
+      <responseRedirected>false</responseRedirected>
+    </requestresponse>
+  </issue>
+  <issue>
+    <serialNumber>1002</serialNumber>
+    <type>5244416</type>
+    <name>Cookie without HttpOnly flag set</name>
+    <host ip="203.0.113.50">https://portal.example.net</host>
+    <path><![CDATA[/]]></path>
+    <location><![CDATA[/]]></location>
+    <severity>Low</severity>
+    <confidence>Certain</confidence>
+    <issueBackground><![CDATA[<p>If the HttpOnly attribute is set on a cookie, then the cookie's value cannot be read or set by client-side JavaScript.</p>]]></issueBackground>
+    <remediationBackground><![CDATA[<p>Set the HttpOnly flag on session cookies.</p>]]></remediationBackground>
+    <vulnerabilityClassifications><![CDATA[<ul><li>CWE-1004: Sensitive Cookie Without 'HttpOnly' Flag</li></ul>]]></vulnerabilityClassifications>
+  </issue>
+</issues>

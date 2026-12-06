@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<!DOCTYPE niktoscans SYSTEM "/usr/share/doc/nikto/nikto.dtd">
+<niktoscans>
+<niktoscan hoststest="0" options="-h http://legacy.example.org -Format xml" version="2.5.0" scanstart="Fri Dec  6 10:00:00 2026" scanend="Fri Dec  6 10:05:00 2026" scanelapsed=" 300 seconds" nxmlversion="1.2">
+<scandetails targetip="192.0.2.99" targethostname="legacy.example.org" targetport="80" targetbanner="Apache/2.2.15 (CentOS)" starttime="2026-12-06 10:00:00" sitename="http://legacy.example.org:80/" siteip="http://192.0.2.99:80/" hostheader="legacy.example.org" errors="0" checks="6544">
+<item id="999986" osvdbid="0" osvdblink="" method="GET">
+<description><![CDATA[/: Retrieved x-powered-by header: PHP/5.3.3.]]></description>
+<uri><![CDATA[/]]></uri>
+<namelink><![CDATA[http://legacy.example.org:80/]]></namelink>
+<iplink><![CDATA[http://192.0.2.99:80/]]></iplink>
+</item>
+<item id="999103" osvdbid="0" osvdblink="" method="GET">
+<description><![CDATA[/: The anti-clickjacking X-Frame-Options header is not present.]]></description>
+<uri><![CDATA[/]]></uri>
+<namelink><![CDATA[http://legacy.example.org:80/]]></namelink>
+<iplink><![CDATA[http://192.0.2.99:80/]]></iplink>
+<references><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options]]></references>
+</item>
+<item id="600575" osvdbid="0" osvdblink="" method="HEAD">
+<description><![CDATA[/: Apache/2.2.15 appears to be outdated (current is at least Apache/2.4.62).]]></description>
+<uri><![CDATA[/]]></uri>
+<namelink><![CDATA[http://legacy.example.org:80/]]></namelink>
+<iplink><![CDATA[http://192.0.2.99:80/]]></iplink>
+</item>
+<item id="000483" osvdbid="0" osvdblink="" method="GET">
+<description><![CDATA[/icons/: Directory indexing found.]]></description>
+<uri><![CDATA[/icons/]]></uri>
+<namelink><![CDATA[http://legacy.example.org:80/icons/]]></namelink>
+<iplink><![CDATA[http://192.0.2.99:80/icons/]]></iplink>
+</item>
+</scandetails>
+</niktoscan>
+</niktoscans>

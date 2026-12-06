@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -O --script vuln,default -oX nmap-lab-network.xml 198.51.100.0/28" start="1733480000" version="7.94" xmloutputversion="1.05">
+  <host>
+    <status state="up" reason="echo-reply"/>
+    <address addr="198.51.100.10" addrtype="ipv4"/>
+    <hostnames><hostname name="dc01.lab.example" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="53"><state state="open"/><service name="domain" product="Simple DNS Plus"/></port>
+      <port protocol="tcp" portid="88"><state state="open"/><service name="kerberos-sec" product="Microsoft Windows Kerberos"/></port>
+      <port protocol="tcp" portid="389"><state state="open"/><service name="ldap" product="Microsoft Windows Active Directory LDAP"/>
+        <script id="ldap-rootdse" output="Anonymous bind allowed: namingContexts: DC=lab,DC=example"/>
+      </port>
+      <port protocol="tcp" portid="445"><state state="open"/><service name="microsoft-ds" product="Windows Server 2016 microsoft-ds"/></port>
+    </ports>
+    <os><osmatch name="Microsoft Windows Server 2016" accuracy="97"/></os>
+    <hostscript>
+      <script id="smb2-security-mode" output="Message signing enabled but not required"/>
+    </hostscript>
+  </host>
+  <host>
+    <status state="up" reason="echo-reply"/>
+    <address addr="198.51.100.11" addrtype="ipv4"/>
+    <hostnames><hostname name="web02.lab.example" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open"/><service name="ssh" product="OpenSSH" version="8.2p1" extrainfo="Ubuntu 4ubuntu0.5"/></port>
+      <port protocol="tcp" portid="80"><state state="open"/><service name="http" product="nginx" version="1.18.0"/>
+        <script id="http-title" output="Lab Intranet Portal"/>
+      </port>
+      <port protocol="tcp" portid="8080"><state state="open"/><service name="http-proxy" product="Apache Tomcat" version="9.0.31"/>
+        <script id="http-vuln-cve2020-1938" output="VULNERABLE:&#xa;  Apache Tomcat AJP File Read/Inclusion (Ghostcat)&#xa;    State: VULNERABLE&#xa;    IDs:  CVE:CVE-2020-1938&#xa;    References: https://nvd.nist.gov/vuln/detail/CVE-2020-1938"/>
+      </port>
+    </ports>
+    <os><osmatch name="Linux 5.4" accuracy="95"/></os>
+  </host>
+  <host>
+    <status state="up" reason="echo-reply"/>
+    <address addr="198.51.100.12" addrtype="ipv4"/>
+    <hostnames><hostname name="db02.lab.example" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="3306"><state state="open"/><service name="mysql" product="MySQL" version="5.7.33"/>
+        <script id="mysql-empty-password" output="VULNERABLE:&#xa;  root account has empty password"/>
+      </port>
+    </ports>
+    <os><osmatch name="Linux 4.15" accuracy="93"/></os>
+  </host>
+</nmaprun>

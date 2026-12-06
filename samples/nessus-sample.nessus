@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+  <Report name="Sample Internal Scan">
+    <ReportHost name="198.51.100.5">
+      <HostProperties>
+        <tag name="host-ip">198.51.100.5</tag>
+        <tag name="host-fqdn">db01.example.com</tag>
+        <tag name="operating-system">Microsoft Windows Server 2016 Standard</tag>
+        <tag name="mac-address">00:50:56:AA:BB:CC</tag>
+      </HostProperties>
+      <ReportItem port="1433" svc_name="mssql" protocol="tcp" severity="3" pluginID="35753" pluginName="Microsoft SQL Server Unsupported Version Detection" pluginFamily="Databases">
+        <synopsis>The remote host is running an unsupported version of a database server.</synopsis>
+        <description>According to its version, the installation of Microsoft SQL Server on the remote host is no longer supported by the vendor, so it no longer receives security patches.</description>
+        <solution>Upgrade to a version of Microsoft SQL Server that is currently supported.</solution>
+        <risk_factor>High</risk_factor>
+        <cvss3_base_score>7.5</cvss3_base_score>
+        <cvss3_vector>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</cvss3_vector>
+        <see_also>https://learn.microsoft.com/en-us/lifecycle/products/</see_also>
+        <plugin_output>Installed version : 2008 R2 SP3</plugin_output>
+      </ReportItem>
+      <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="18405" pluginName="Microsoft Windows Remote Desktop Protocol Server Man-in-the-Middle Weakness" pluginFamily="Windows">
+        <synopsis>It may be possible to get access to the remote host.</synopsis>
+        <description>The remote version of the Remote Desktop Protocol Server (Terminal Service) is vulnerable to a man-in-the-middle (MiTM) attack.</description>
+        <solution>Force the use of SSL as a transport layer for this service if supported, or select the 'Allow connections only from computers running Remote Desktop with Network Level Authentication' setting.</solution>
+        <risk_factor>Medium</risk_factor>
+        <cvss_base_score>5.1</cvss_base_score>
+        <cve>CVE-2005-1794</cve>
+        <cwe>287</cwe>
+      </ReportItem>
+      <ReportItem port="0" svc_name="general" protocol="tcp" severity="4" pluginID="97833" pluginName="MS17-010: Security Update for Microsoft Windows SMB Server (ETERNALBLUE)" pluginFamily="Windows">
+        <synopsis>The remote Windows host is affected by multiple vulnerabilities.</synopsis>
+        <description>The remote Windows host is affected by multiple remote code execution vulnerabilities in Microsoft Server Message Block 1.0 (SMBv1).</description>
+        <solution>Apply the MS17-010 security update and disable SMBv1.</solution>
+        <risk_factor>Critical</risk_factor>
+        <cvss3_base_score>8.1</cvss3_base_score>
+        <cve>CVE-2017-0143</cve>
+        <cve>CVE-2017-0144</cve>
+        <see_also>https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010</see_also>
+      </ReportItem>
+      <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="11936" pluginName="OS Identification" pluginFamily="General">
+        <description>Using a combination of remote probes, it is possible to guess the name of the remote operating system in use.</description>
+        <risk_factor>None</risk_factor>
+        <plugin_output>Remote operating system : Microsoft Windows Server 2016 Standard</plugin_output>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>

@@ -1,0 +1,4 @@
+Title,Severity,Host,Hostname,Port,Protocol,Service,Status,CVE,CWE,CVSS,Description,Resolution,References,Tags
+Default Tomcat Manager Credentials,Critical,192.0.2.150,apps.example.com,8080,tcp,http-proxy,Open,,CWE-1392,9.8,"The Tomcat manager accepts tomcat/tomcat, allowing WAR upload and code execution.","Change default credentials and restrict /manager to admin networks.",https://tomcat.apache.org/tomcat-9.0-doc/manager-howto.html,"pci,quick-win"
+Weak Password Policy,Medium,192.0.2.150,apps.example.com,,,,In Progress,,CWE-521,5.3,"Accounts accept 6 character passwords without complexity.","Enforce a minimum of 12 characters and MFA.",,policy
+Missing Security Awareness Banner,Low,,,,,,Risk Accepted,,,,"Login page has no legal / acceptable-use banner.","Add an acceptable-use banner to all login pages.",,compliance
