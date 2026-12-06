@@ -1,0 +1,35 @@
+# Builds CyberPro on every push / pull request and keeps the WAR as a downloadable artifact
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build WAR
+        run: mvn -B -DskipTests package
+
+      - name: Upload CyberPro.war
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberPro-war
+          path: target/CyberPro.war
+          retention-days: 30

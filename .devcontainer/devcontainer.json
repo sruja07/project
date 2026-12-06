@@ -1,0 +1,30 @@
+{
+  // GitHub Codespaces setup for CyberPro.
+  // Uses GitHub's pre-built "universal" image (includes Docker and an SSH server), so nothing
+  // has to be installed on top of it. start.sh runs MySQL and the app as Docker containers:
+  //   cyberpro-db  : MySQL 8
+  //   cyberpro-app : Maven + Java 21 running `mvn spring-boot:run`, published on port 8081
+  "name": "CyberPro (Java 21 + MySQL 8 via Docker)",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+
+  "hostRequirements": {
+    "cpus": 2
+  },
+
+  "forwardPorts": [8081],
+  "portsAttributes": {
+    "8081": {
+      "label": "CyberPro",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  // Starts (or restarts) the MySQL and CyberPro containers every time the codespace starts
+  "postStartCommand": "bash .devcontainer/start.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack", "vmware.vscode-spring-boot"]
+    }
+  }
+}
