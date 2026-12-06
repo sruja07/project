@@ -42,6 +42,7 @@ docker run -d --name cyberpro-app --network cyberpro-net --restart unless-stoppe
   -e LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO \
   -e LOGGING_LEVEL_COM_PROJECT_CYBERPRO=INFO \
   -e CYBERPRO_ADMIN_PASSWORD="${CYBERPRO_ADMIN_PASSWORD:-}" \
+  -e CYBERPRO_PUBLIC_MODE="${CYBERPRO_PUBLIC_MODE:-true}" \
   maven:3.9-eclipse-temurin-21 \
   bash -c 'until (echo > /dev/tcp/cyberpro-db/3306) 2>/dev/null; do sleep 2; done; sleep 10; exec mvn -B -DskipTests spring-boot:run' \
   >/dev/null

@@ -44,6 +44,11 @@
             <div class="notice">
                 Live scans send real network traffic. Only scan systems you own or have written permission to test.
             </div>
+            <c:if test="${liveScansLocked}">
+                <div class="alert alert-error">
+                    This is a public deployment: live scans are limited to administrators. Demo profiles still work.
+                </div>
+            </c:if>
 
             <form action="${ctx}/user/scan" method="post" onsubmit="this.querySelector('button').textContent='Scanning...';">
                 <div class="form-grid">
@@ -56,13 +61,13 @@
                     <div>
                         <label for="scanType">Scan Profile</label>
                         <select id="scanType" name="scanType">
-                            <optgroup label="Live agents (real checks)">
+                            <optgroup label="Live agents (real checks)" ${liveScansLocked ? 'disabled' : ''}>
                                 <option value="Live: HTTP Security Audit">Live: HTTP Security Audit</option>
                                 <option value="Live: TCP Port Discovery">Live: TCP Port Discovery</option>
                                 <option value="Live: Full (Ports + HTTP)">Live: Full (Ports + HTTP)</option>
                             </optgroup>
                             <optgroup label="Demo profiles (simulated data)">
-                                <option value="Quick Web Scan">Quick Web Scan</option>
+                                <option value="Quick Web Scan" ${liveScansLocked ? 'selected' : ''}>Quick Web Scan</option>
                                 <option value="Full OWASP Check">Full OWASP Check</option>
                                 <option value="Network &amp; Headers">Network &amp; Headers</option>
                             </optgroup>

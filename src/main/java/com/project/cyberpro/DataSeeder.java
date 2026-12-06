@@ -2,6 +2,7 @@ package com.project.cyberpro;
 
 import java.security.SecureRandom;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -20,25 +21,49 @@ import com.project.cyberpro.entity.VulnTemplate;
 @Component
 public class DataSeeder implements CommandLineRunner {
 
+    private static final String DEMO_USER = "user@abc.com";
+    private static final String DEMO_USER_PASSWORD = "user123";
+
     private final VulnTemplateRepository templateRepository;
     private final RoleRepository roleRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final boolean publicMode;
 
     public DataSeeder(VulnTemplateRepository templateRepository,
                       RoleRepository roleRepository,
                       UserRepository userRepository,
-                      PasswordEncoder passwordEncoder) {
+                      PasswordEncoder passwordEncoder,
+                      @Value("${cyberpro.public-mode:false}") boolean publicMode) {
         this.templateRepository = templateRepository;
         this.roleRepository = roleRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.publicMode = publicMode;
     }
 
     @Override
     public void run(String... args) {
         seedRolesAndAccounts();
+        if (publicMode) {
+            replaceKnownDemoPassword();
+        }
         seedTemplates();
+    }
+
+    /**
+     * Public deployments (CYBERPRO_PUBLIC_MODE=true) must not keep the documented demo password:
+     * if user@abc.com still uses "user123", give it a random password and print it once.
+     */
+    private void replaceKnownDemoPassword() {
+        userRepository.findByUserName(DEMO_USER)
+                .filter(u -> passwordEncoder.matches(DEMO_USER_PASSWORD, u.getUserPassword()))
+                .ifPresent(u -> {
+                    String newPassword = randomPassword();
+                    u.setUserPassword(passwordEncoder.encode(newPassword));
+                    userRepository.save(u);
+                    System.out.println("CYBERPRO: public mode - new password for " + DEMO_USER + " = " + newPassword);
+                });
     }
 
     private void seedRolesAndAccounts() {
@@ -58,7 +83,8 @@ public class DataSeeder implements CommandLineRunner {
             adminPassword = randomPassword();
         }
         userRepository.save(account("abc@abc.com", adminPassword, "ADMIN"));
-        userRepository.save(account("user@abc.com", "user123", "USER"));
+        // In public mode the demo password is replaced right after (see replaceKnownDemoPassword)
+        userRepository.save(account(DEMO_USER, DEMO_USER_PASSWORD, "USER"));
         System.out.println("CYBERPRO: created accounts abc@abc.com (ADMIN) and user@abc.com (USER)");
         if (generated) {
             System.out.println("CYBERPRO: first-start admin password for abc@abc.com = " + adminPassword
