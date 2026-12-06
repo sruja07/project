@@ -22,17 +22,26 @@ Full architecture and usage guide: [CyberPro-Project-Documentation.md](CyberPro-
 ## Run it on GitHub (Codespaces)
 
 1. Click **Open in GitHub Codespaces** above (or *Code → Codespaces → Create codespace on main*).
-2. Wait for the container to build. MySQL starts automatically, and the app starts on port **8081** (the first start downloads Maven dependencies and takes a few minutes).
+2. Wait for the containers to build. MySQL and the CyberPro app start automatically on port **8081** (the first start downloads Maven dependencies and takes a few minutes).
 3. Open the **Ports** tab and click the globe icon next to **8081 (CyberPro)**.
 4. Sign in:
    - `user@abc.com` / `user123` (USER)
-   - `abc@abc.com` (ADMIN): the password is generated on the first start. Read it with
-     `grep "admin password" /tmp/cyberpro.log`, or set a Codespaces secret named `CYBERPRO_ADMIN_PASSWORD` before creating the codespace.
+   - `abc@abc.com` (ADMIN): the password is generated on the first start. Read it in the codespace terminal with
+     `grep "admin password" /workspaces/cyberpro.log`, or set a Codespaces secret named `CYBERPRO_ADMIN_PASSWORD` before creating the codespace.
 5. Import the files in [`samples/`](samples) on **Import Reports** to see demo data.
 
 The forwarded port is **private** by default (only you, signed in to GitHub, can open it). Change both passwords before making the port public.
 
-App log inside the codespace: `tail -f /tmp/cyberpro.log`. To restart the app: `bash .devcontainer/start.sh`.
+App log: `tail -f /workspaces/cyberpro.log` (the app runs in its own `cyberpro` container and restarts automatically).
+
+From your own computer with the GitHub CLI (`gh auth refresh -s codespace` once):
+
+```powershell
+gh codespace ssh -- tail -n 50 /workspaces/cyberpro.log
+gh codespace ports forward 8081:18081
+```
+
+The second command makes the app available at http://localhost:18081 while it runs.
 
 ## Run it locally
 

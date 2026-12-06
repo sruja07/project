@@ -1,21 +1,42 @@
 # Containers for the CyberPro codespace.
 # The MySQL credentials below only exist inside this private codespace network (port 3306 is not forwarded).
 services:
+  # Editor / terminal container
   app:
     image: mcr.microsoft.com/devcontainers/java:1-21-bookworm
     command: sleep infinity
     volumes:
       - ../..:/workspaces:cached
     environment:
-      # Spring Boot reads these instead of the localhost values in application.properties
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/miniproject?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: cyberpro
+      SPRING_DATASOURCE_PASSWORD: cyberpro-dev
+    depends_on:
+      - db
+
+  # Runs the CyberPro web app (shares the app container's network, so it is reachable on its localhost:8081)
+  cyberpro:
+    image: maven:3.9-eclipse-temurin-21
+    restart: unless-stopped
+    network_mode: service:app
+    working_dir: /workspaces/project
+    command: ["bash", "-c", "bash .devcontainer/start.sh > /workspaces/cyberpro.log 2>&1"]
+    volumes:
+      - ../..:/workspaces:cached
+      - maven-repo:/root/.m2
+    environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/miniproject?useSSL=false&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: cyberpro
       SPRING_DATASOURCE_PASSWORD: cyberpro-dev
       SPRING_JPA_SHOW_SQL: "false"
+      SPRING_DEVTOOLS_RESTART_ENABLED: "false"
       LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: INFO
       LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB: INFO
       LOGGING_LEVEL_COM_PROJECT_CYBERPRO: INFO
+      # Optional: set a Codespaces secret with this name to choose the first admin password
+      CYBERPRO_ADMIN_PASSWORD: ${CYBERPRO_ADMIN_PASSWORD:-}
     depends_on:
+      - app
       - db
 
   db:
@@ -31,3 +52,4 @@ services:
 
 volumes:
   mysql-data:
+  maven-repo:
