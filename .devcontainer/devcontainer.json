@@ -1,28 +1,16 @@
 {
-  // GitHub Codespaces / Dev Container for CyberPro.
-  //  - "app"      : your editor container (Java 21 + Maven, SSH for `gh codespace ssh`)
-  //  - "cyberpro" : runs the web app on port 8081 and restarts automatically
-  //  - "db"       : MySQL 8
-  "name": "CyberPro (Java 21 + MySQL 8)",
-  "dockerComposeFile": "docker-compose.yml",
-  "service": "app",
-  "runServices": ["app", "db", "cyberpro"],
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "shutdownAction": "stopCompose",
+  // GitHub Codespaces setup for CyberPro.
+  // Uses GitHub's pre-built "universal" image (includes Docker and an SSH server), so nothing
+  // has to be installed on top of it. start.sh runs MySQL and the app as Docker containers:
+  //   cyberpro-db  : MySQL 8
+  //   cyberpro-app : Maven + Java 21 running `mvn spring-boot:run`, published on port 8081
+  "name": "CyberPro (Java 21 + MySQL 8 via Docker)",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
 
-  "features": {
-    // Keep the image's JDK 21, add Maven
-    "ghcr.io/devcontainers/features/java:1": {
-      "version": "none",
-      "installMaven": "true"
-    },
-    // Lets `gh codespace ssh` / `gh codespace logs` work from your computer
-    "ghcr.io/devcontainers/features/sshd:1": {
-      "version": "latest"
-    }
+  "hostRequirements": {
+    "cpus": 2
   },
 
-  // The cyberpro container shares this container's network, so its port 8081 is forwarded from here
   "forwardPorts": [8081],
   "portsAttributes": {
     "8081": {
@@ -30,6 +18,9 @@
       "onAutoForward": "openBrowser"
     }
   },
+
+  // Starts (or restarts) the MySQL and CyberPro containers every time the codespace starts
+  "postStartCommand": "bash .devcontainer/start.sh",
 
   "customizations": {
     "vscode": {
