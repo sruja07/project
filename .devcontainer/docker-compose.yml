@@ -3,7 +3,9 @@
 services:
   # Editor / terminal container
   app:
-    image: mcr.microsoft.com/devcontainers/java:1-21-bookworm
+    build:
+      context: .
+      dockerfile: Dockerfile
     command: sleep infinity
     volumes:
       - ../..:/workspaces:cached
