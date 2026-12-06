@@ -1,0 +1,33 @@
+# Containers for the CyberPro codespace.
+# The MySQL credentials below only exist inside this private codespace network (port 3306 is not forwarded).
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/java:1-21-bookworm
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces:cached
+    environment:
+      # Spring Boot reads these instead of the localhost values in application.properties
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/miniproject?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: cyberpro
+      SPRING_DATASOURCE_PASSWORD: cyberpro-dev
+      SPRING_JPA_SHOW_SQL: "false"
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: INFO
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB: INFO
+      LOGGING_LEVEL_COM_PROJECT_CYBERPRO: INFO
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: miniproject
+      MYSQL_USER: cyberpro
+      MYSQL_PASSWORD: cyberpro-dev
+      MYSQL_ROOT_PASSWORD: cyberpro-dev-root
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:

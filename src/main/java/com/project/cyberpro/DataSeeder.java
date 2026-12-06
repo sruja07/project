@@ -1,25 +1,96 @@
 package com.project.cyberpro;
 
+import java.security.SecureRandom;
+
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import com.project.cyberpro.entity.Role;
+import com.project.cyberpro.entity.User;
 import com.project.cyberpro.entity.VulnTemplate;
 
 /**
- * Seeds the Knowledge Base with common vulnerability templates the first time the app starts.
+ * First-start seeding for a brand-new database (e.g. a GitHub Codespace):
+ *  - roles ADMIN (1) and USER (2) when the role table is empty
+ *  - the seeded accounts abc@abc.com (ADMIN) and user@abc.com (USER) when there are no users
+ *  - Knowledge Base templates when there are none
  * Existing data is never changed.
  */
 @Component
 public class DataSeeder implements CommandLineRunner {
 
     private final VulnTemplateRepository templateRepository;
+    private final RoleRepository roleRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public DataSeeder(VulnTemplateRepository templateRepository) {
+    public DataSeeder(VulnTemplateRepository templateRepository,
+                      RoleRepository roleRepository,
+                      UserRepository userRepository,
+                      PasswordEncoder passwordEncoder) {
         this.templateRepository = templateRepository;
+        this.roleRepository = roleRepository;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public void run(String... args) {
+        seedRolesAndAccounts();
+        seedTemplates();
+    }
+
+    private void seedRolesAndAccounts() {
+        if (roleRepository.count() == 0) {
+            // Insert order gives the ids the app expects: 1 = ADMIN, 2 = USER
+            roleRepository.save(role("ADMIN"));
+            roleRepository.save(role("USER"));
+            System.out.println("CYBERPRO: created roles ADMIN and USER");
+        }
+        if (userRepository.count() > 0) {
+            return;
+        }
+        // Admin password: CYBERPRO_ADMIN_PASSWORD (e.g. a Codespaces secret) or a random one printed once
+        String adminPassword = System.getenv("CYBERPRO_ADMIN_PASSWORD");
+        boolean generated = adminPassword == null || adminPassword.isBlank();
+        if (generated) {
+            adminPassword = randomPassword();
+        }
+        userRepository.save(account("abc@abc.com", adminPassword, "ADMIN"));
+        userRepository.save(account("user@abc.com", "user123", "USER"));
+        System.out.println("CYBERPRO: created accounts abc@abc.com (ADMIN) and user@abc.com (USER)");
+        if (generated) {
+            System.out.println("CYBERPRO: first-start admin password for abc@abc.com = " + adminPassword
+                    + "  (change it under Settings after signing in)");
+        }
+    }
+
+    private Role role(String name) {
+        Role r = new Role();
+        r.setRoleName(name);
+        return r;
+    }
+
+    private User account(String email, String password, String roleName) {
+        User u = new User();
+        u.setUserName(email);
+        u.setUserPassword(passwordEncoder.encode(password));
+        roleRepository.findByRoleNameIgnoreCase(roleName).ifPresent(r -> u.getRoles().add(r));
+        return u;
+    }
+
+    private static String randomPassword() {
+        String chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+        SecureRandom random = new SecureRandom();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 14; i++) {
+            sb.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return sb.toString();
+    }
+
+    private void seedTemplates() {
         if (templateRepository.count() > 0) {
             return;
         }
