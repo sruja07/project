@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -35,6 +36,8 @@ public class ScanController {
     private final ActivityService activityService;
     private final LiveScanner liveScanner;
     private final ImportService importService;
+    // Public deployments (CYBERPRO_PUBLIC_MODE=true): only admins may start live network scans
+    private final boolean publicMode;
 
     public ScanController(VulnerabilityRepository vulnerabilityRepository,
                           HostRepository hostRepository,
@@ -42,7 +45,8 @@ public class ScanController {
                           AccessService accessService,
                           ActivityService activityService,
                           LiveScanner liveScanner,
-                          ImportService importService) {
+                          ImportService importService,
+                          @Value("${cyberpro.public-mode:false}") boolean publicMode) {
         this.vulnerabilityRepository = vulnerabilityRepository;
         this.hostRepository = hostRepository;
         this.commandRunRepository = commandRunRepository;
@@ -50,10 +54,12 @@ public class ScanController {
         this.activityService = activityService;
         this.liveScanner = liveScanner;
         this.importService = importService;
+        this.publicMode = publicMode;
     }
 
     @GetMapping("/user/scan")
     public String showScanPage(Authentication authentication, Model model) {
+        model.addAttribute("liveScansLocked", publicMode && !accessService.isAdmin(authentication));
         model.addAttribute("projects", accessService.visibleProjects(authentication));
         model.addAttribute("recentRuns", accessService.filter(authentication,
                 commandRunRepository.findTop100ByOrderByIdDesc(), CommandRun::getProject).stream()
@@ -76,6 +82,11 @@ public class ScanController {
         Project project = accessService.resolveProject(authentication, projectId);
 
         if (scanType.startsWith("Live:")) {
+            if (publicMode && !accessService.isAdmin(authentication)) {
+                redirectAttributes.addFlashAttribute("errorMessage",
+                        "Live scans are limited to administrators on this public deployment. Demo profiles are still available.");
+                return "redirect:/user/scan";
+            }
             return runLiveScan(cleanTarget, scanType, project, authentication, redirectAttributes);
         }
         return runSimulatedScan(cleanTarget, scanType, project, authentication, redirectAttributes);

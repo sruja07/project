@@ -24,13 +24,15 @@ Full architecture and usage guide: [CyberPro-Project-Documentation.md](CyberPro-
 1. Click **Open in GitHub Codespaces** above (or *Code → Codespaces → Create codespace on main*).
 2. Wait for the codespace to start. `.devcontainer/start.sh` then runs MySQL (`cyberpro-db`) and the app (`cyberpro-app`) as Docker containers on port **8081** (the first start downloads Maven dependencies and takes a few minutes).
 3. Open the **Ports** tab and click the globe icon next to **8081 (CyberPro)**.
-4. Sign in:
-   - `user@abc.com` / `user123` (USER)
-   - `abc@abc.com` (ADMIN): the password is generated on the first start. Read it in the codespace terminal with
-     `docker logs cyberpro-app 2>&1 | grep "admin password"`, or set a Codespaces secret named `CYBERPRO_ADMIN_PASSWORD` before creating the codespace.
+4. Sign in. Codespaces run in **public mode** (`CYBERPRO_PUBLIC_MODE=true`), so both accounts get random passwords on the first start. Read them in the codespace terminal with
+   `docker logs cyberpro-app 2>&1 | grep "CYBERPRO:"`
+   - `abc@abc.com` (ADMIN): or choose it yourself with a Codespaces secret named `CYBERPRO_ADMIN_PASSWORD` before creating the codespace
+   - `user@abc.com` (USER)
 5. Import the files in [`samples/`](samples) on **Import Reports** to see demo data.
 
-The forwarded port is **private** by default (only you, signed in to GitHub, can open it). Change both passwords before making the port public.
+Public mode also limits live network scans to administrators, and the documented `user123` demo password is never restored. Local runs (Eclipse / `mvn spring-boot:run`) are unchanged.
+
+The forwarded port is **private** by default (only you, signed in to GitHub, can open it). To share a public link: `gh codespace ports visibility 8081:public`. Change both passwords under **Settings** before sharing it.
 
 App log: `docker logs -f cyberpro-app`. Restart everything: `bash .devcontainer/start.sh`.
 
